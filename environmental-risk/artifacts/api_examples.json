@@ -1,0 +1,366 @@
+[
+  {
+    "request": {
+      "temperature_c": 33.0,
+      "humidity_pct": 86.0,
+      "co2_ppm": 3200.0,
+      "age_days": 100.0,
+      "weight_kg": 60.0,
+      "floor_wet": false,
+      "adverse_hours": 3.0
+    },
+    "response": {
+      "prediction_kind": "environmental_risk",
+      "clinical_diagnosis": false,
+      "model_version": "xgboost-risk-v3",
+      "rule_version": "environmental-risk-2.0.0",
+      "model_name": "XGBoost",
+      "input": {
+        "temperature_c": 33.0,
+        "humidity_pct": 86.0,
+        "co2_ppm": 3200.0,
+        "age_days": 100.0,
+        "weight_kg": 60.0,
+        "floor_wet": false,
+        "adverse_hours": 3.0
+      },
+      "risks": [
+        {
+          "key": "app",
+          "name": "Nguy cơ môi trường liên quan viêm phổi – màng phổi (APP)",
+          "level": 1,
+          "level_name": "Cảnh báo",
+          "context_status": "assessed",
+          "model_scores": {
+            "0": 0.000368,
+            "1": 0.998088,
+            "2": 0.001544
+          },
+          "score_meaning": "Điểm khớp nhãn rule; chưa hiệu chuẩn thành xác suất mắc bệnh",
+          "missing_fields": [],
+          "rule_reference": {
+            "level": 1,
+            "reasons": [
+              "CO₂ ≥ 3.000 ppm.",
+              "Độ ẩm > 75% RH.",
+              "Nhiệt độ ngoài khoảng 18–24°C có thể đánh giá với bối cảnh hiện có."
+            ]
+          },
+          "model_rule_disagreement": false
+        },
+        {
+          "key": "ped",
+          "name": "Nguy cơ môi trường liên quan tiêu chảy PED ở lợn con",
+          "level": null,
+          "level_name": "Ngoài phạm vi bối cảnh của rule",
+          "context_status": "not_applicable",
+          "model_scores": null,
+          "score_meaning": "Điểm khớp nhãn rule; chưa hiệu chuẩn thành xác suất mắc bệnh",
+          "missing_fields": [],
+          "rule_reference": {
+            "level": 0,
+            "reasons": [
+              "Ngoài nhóm lợn con 0–21 ngày được mô hình hoá trong bảng này."
+            ]
+          },
+          "model_rule_disagreement": null
+        },
+        {
+          "key": "ecoli",
+          "name": "Nguy cơ môi trường liên quan phân trắng / E. coli ở lợn con",
+          "level": null,
+          "level_name": "Ngoài phạm vi bối cảnh của rule",
+          "context_status": "not_applicable",
+          "model_scores": null,
+          "score_meaning": "Điểm khớp nhãn rule; chưa hiệu chuẩn thành xác suất mắc bệnh",
+          "missing_fields": [],
+          "rule_reference": {
+            "level": 0,
+            "reasons": [
+              "Ngoài nhóm lợn con 0–21 ngày được mô hình hoá trong bảng này."
+            ]
+          },
+          "model_rule_disagreement": null
+        },
+        {
+          "key": "heat_stress",
+          "name": "Nguy cơ stress nhiệt",
+          "level": 2,
+          "level_name": "Cảnh báo cao",
+          "context_status": "assessed",
+          "model_scores": {
+            "0": 0.000132,
+            "1": 0.000244,
+            "2": 0.999624
+          },
+          "score_meaning": "Điểm khớp nhãn rule; chưa hiệu chuẩn thành xác suất mắc bệnh",
+          "missing_fields": [],
+          "rule_reference": {
+            "level": 2,
+            "reasons": [
+              "Nhiệt độ ≥ 32°C trong bối cảnh lợn lớn. Độ ẩm cao làm điều kiện tản nhiệt bất lợi hơn."
+            ]
+          },
+          "model_rule_disagreement": false
+        }
+      ],
+      "alerts": [
+        {
+          "key": "app",
+          "name": "Nguy cơ môi trường liên quan viêm phổi – màng phổi (APP)",
+          "level": 1
+        },
+        {
+          "key": "heat_stress",
+          "name": "Nguy cơ stress nhiệt",
+          "level": 2
+        }
+      ],
+      "environment_warning": true,
+      "missing_context": [],
+      "outside_training_range": [],
+      "assessment_complete": true,
+      "message": "Nguy cơ môi trường theo nhãn giả lập/rule; cần dữ liệu khám hoặc xét nghiệm để xác định bệnh."
+    }
+  },
+  {
+    "request": {
+      "temperature_c": 27.0,
+      "humidity_pct": 90.0,
+      "co2_ppm": 700.0,
+      "age_days": 3.0,
+      "weight_kg": 2.0,
+      "floor_wet": true,
+      "adverse_hours": 8.0
+    },
+    "response": {
+      "prediction_kind": "environmental_risk",
+      "clinical_diagnosis": false,
+      "model_version": "xgboost-risk-v3",
+      "rule_version": "environmental-risk-2.0.0",
+      "model_name": "XGBoost",
+      "input": {
+        "temperature_c": 27.0,
+        "humidity_pct": 90.0,
+        "co2_ppm": 700.0,
+        "age_days": 3.0,
+        "weight_kg": 2.0,
+        "floor_wet": true,
+        "adverse_hours": 8.0
+      },
+      "risks": [
+        {
+          "key": "app",
+          "name": "Nguy cơ môi trường liên quan viêm phổi – màng phổi (APP)",
+          "level": null,
+          "level_name": "Ngoài phạm vi bối cảnh của rule",
+          "context_status": "not_applicable",
+          "model_scores": null,
+          "score_meaning": "Điểm khớp nhãn rule; chưa hiệu chuẩn thành xác suất mắc bệnh",
+          "missing_fields": [],
+          "rule_reference": {
+            "level": 0,
+            "reasons": [
+              "Ngoài nhóm 20–100 kg hoặc 60–180 ngày của bảng môi trường này."
+            ]
+          },
+          "model_rule_disagreement": null
+        },
+        {
+          "key": "ped",
+          "name": "Nguy cơ môi trường liên quan tiêu chảy PED ở lợn con",
+          "level": 2,
+          "level_name": "Cảnh báo cao",
+          "context_status": "assessed",
+          "model_scores": {
+            "0": 3e-06,
+            "1": 1.3e-05,
+            "2": 0.999985
+          },
+          "score_meaning": "Điểm khớp nhãn rule; chưa hiệu chuẩn thành xác suất mắc bệnh",
+          "missing_fields": [],
+          "rule_reference": {
+            "level": 2,
+            "reasons": [
+              "Nhiệt độ dưới mức 30°C của nhóm tuổi.",
+              "Độ ẩm > 75% RH.",
+              "Nền chuồng ướt.",
+              "Lợn sơ sinh 0–7 ngày ở nhiệt độ dưới 28°C.",
+              "Độ ẩm > 85% RH đồng thời nền ướt."
+            ]
+          },
+          "model_rule_disagreement": false
+        },
+        {
+          "key": "ecoli",
+          "name": "Nguy cơ môi trường liên quan phân trắng / E. coli ở lợn con",
+          "level": 2,
+          "level_name": "Cảnh báo cao",
+          "context_status": "assessed",
+          "model_scores": {
+            "0": 6e-06,
+            "1": 0.00026,
+            "2": 0.999733
+          },
+          "score_meaning": "Điểm khớp nhãn rule; chưa hiệu chuẩn thành xác suất mắc bệnh",
+          "missing_fields": [],
+          "rule_reference": {
+            "level": 2,
+            "reasons": [
+              "Nhiệt độ dưới mức 32°C của nhóm tuổi.",
+              "Độ ẩm > 75% RH.",
+              "Nhiệt độ thấp hơn mức tối thiểu ít nhất 2°C đồng thời độ ẩm > 85% RH."
+            ]
+          },
+          "model_rule_disagreement": false
+        },
+        {
+          "key": "heat_stress",
+          "name": "Nguy cơ stress nhiệt",
+          "level": null,
+          "level_name": "Ngoài phạm vi bối cảnh của rule",
+          "context_status": "not_applicable",
+          "model_scores": null,
+          "score_meaning": "Điểm khớp nhãn rule; chưa hiệu chuẩn thành xác suất mắc bệnh",
+          "missing_fields": [],
+          "rule_reference": {
+            "level": 0,
+            "reasons": [
+              "Ngoài bối cảnh lợn ≥ 20 kg hoặc ≥ 60 ngày của rule stress nhiệt này."
+            ]
+          },
+          "model_rule_disagreement": null
+        }
+      ],
+      "alerts": [
+        {
+          "key": "ped",
+          "name": "Nguy cơ môi trường liên quan tiêu chảy PED ở lợn con",
+          "level": 2
+        },
+        {
+          "key": "ecoli",
+          "name": "Nguy cơ môi trường liên quan phân trắng / E. coli ở lợn con",
+          "level": 2
+        }
+      ],
+      "environment_warning": true,
+      "missing_context": [],
+      "outside_training_range": [],
+      "assessment_complete": true,
+      "message": "Nguy cơ môi trường theo nhãn giả lập/rule; cần dữ liệu khám hoặc xét nghiệm để xác định bệnh."
+    }
+  },
+  {
+    "request": {
+      "temperature_c": 29.0,
+      "humidity_pct": 80.0,
+      "co2_ppm": 650.0
+    },
+    "response": {
+      "prediction_kind": "environmental_risk",
+      "clinical_diagnosis": false,
+      "model_version": "xgboost-risk-v3",
+      "rule_version": "environmental-risk-2.0.0",
+      "model_name": "XGBoost",
+      "input": {
+        "temperature_c": 29.0,
+        "humidity_pct": 80.0,
+        "co2_ppm": 650.0,
+        "age_days": null,
+        "weight_kg": null,
+        "floor_wet": null,
+        "adverse_hours": null
+      },
+      "risks": [
+        {
+          "key": "app",
+          "name": "Nguy cơ môi trường liên quan viêm phổi – màng phổi (APP)",
+          "level": null,
+          "level_name": "Chưa đủ thông tin",
+          "context_status": "missing_context",
+          "model_scores": null,
+          "score_meaning": "Điểm khớp nhãn rule; chưa hiệu chuẩn thành xác suất mắc bệnh",
+          "missing_fields": [
+            "age_days",
+            "weight_kg"
+          ],
+          "rule_reference": {
+            "level": null,
+            "reasons": [
+              "Chưa xác định được nhóm tuổi/khối lượng áp dụng rule APP."
+            ]
+          },
+          "model_rule_disagreement": null
+        },
+        {
+          "key": "ped",
+          "name": "Nguy cơ môi trường liên quan tiêu chảy PED ở lợn con",
+          "level": null,
+          "level_name": "Chưa đủ thông tin",
+          "context_status": "missing_context",
+          "model_scores": null,
+          "score_meaning": "Điểm khớp nhãn rule; chưa hiệu chuẩn thành xác suất mắc bệnh",
+          "missing_fields": [
+            "age_days"
+          ],
+          "rule_reference": {
+            "level": null,
+            "reasons": [
+              "Cần tuổi lợn để chọn khoảng nhiệt độ và phạm vi áp dụng."
+            ]
+          },
+          "model_rule_disagreement": null
+        },
+        {
+          "key": "ecoli",
+          "name": "Nguy cơ môi trường liên quan phân trắng / E. coli ở lợn con",
+          "level": null,
+          "level_name": "Chưa đủ thông tin",
+          "context_status": "missing_context",
+          "model_scores": null,
+          "score_meaning": "Điểm khớp nhãn rule; chưa hiệu chuẩn thành xác suất mắc bệnh",
+          "missing_fields": [
+            "age_days"
+          ],
+          "rule_reference": {
+            "level": null,
+            "reasons": [
+              "Cần tuổi lợn để chọn khoảng nhiệt độ và phạm vi áp dụng."
+            ]
+          },
+          "model_rule_disagreement": null
+        },
+        {
+          "key": "heat_stress",
+          "name": "Nguy cơ stress nhiệt",
+          "level": null,
+          "level_name": "Chưa đủ thông tin",
+          "context_status": "missing_context",
+          "model_scores": null,
+          "score_meaning": "Điểm khớp nhãn rule; chưa hiệu chuẩn thành xác suất mắc bệnh",
+          "missing_fields": [
+            "age_days",
+            "weight_kg"
+          ],
+          "rule_reference": {
+            "level": null,
+            "reasons": [
+              "Chưa xác định được bối cảnh lợn lớn/lợn thịt/lợn nái."
+            ]
+          },
+          "model_rule_disagreement": null
+        }
+      ],
+      "alerts": [],
+      "environment_warning": true,
+      "missing_context": [
+        "age_days",
+        "weight_kg"
+      ],
+      "outside_training_range": [],
+      "assessment_complete": false,
+      "message": "Nguy cơ môi trường theo nhãn giả lập/rule; cần dữ liệu khám hoặc xét nghiệm để xác định bệnh."
+    }
+  }
+]

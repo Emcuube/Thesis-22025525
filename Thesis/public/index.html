@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IoT Environmental Telemetry Dashboard</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- ApexCharts CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/chat.css">
+</head>
+<body>
+
+  <!-- Background overlay particles/glow -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- Audio elements for Alerts -->
+  <audio id="alert-sound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-84.wav" preload="auto"></audio>
+
+  <!-- LOGIN CONTAINER -->
+  <div id="login-container" class="page-container active">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="logo-icon">
+          <i class="fa-solid fa-wind"></i>
+        </div>
+        <h2>EcoSense ThingsBoard</h2>
+        <p>Enter your ThingsBoard Tenant/User credentials</p>
+      </div>
+      
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username">Username / Email</label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-envelope"></i>
+            <input type="email" id="username" placeholder="admin@thingsboard.org" required>
+          </div>
+        </div>
+        
+        <div class="form-group">
+          <label for="password">Password</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="password" placeholder="••••••••" required>
+          </div>
+        </div>
+        
+        <div class="form-error" id="login-error"></div>
+
+        <button type="submit" class="btn btn-primary btn-block" id="login-submit-btn">
+          <span>Sign In to Dashboard</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </button>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- DASHBOARD CONTAINER -->
+  <div id="dashboard-container" class="page-container">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i class="fa-solid fa-cube logo-purple"></i>
+          <span>EcoSense</span>
+        </div>
+      </div>
+      
+      <!-- Device Selector -->
+      <div class="device-selector-wrapper">
+        <label for="device-select"><i class="fa-solid fa-network-wired"></i> Select Device</label>
+        <div class="select-container">
+          <select id="device-select">
+            <option value="" disabled selected>Loading devices...</option>
+          </select>
+          <i class="fa-solid fa-chevron-down select-arrow"></i>
+        </div>
+      </div>
+
+      <!-- Node Selector -->
+      <div class="device-selector-wrapper" id="node-selector-wrapper" style="margin-top: 0.75rem;">
+        <label for="node-select"><i class="fa-solid fa-microchip"></i> Select Node</label>
+        <div class="select-container">
+          <select id="node-select">
+            <option value="" disabled selected>-- Select Node --</option>
+          </select>
+          <i class="fa-solid fa-chevron-down select-arrow"></i>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <ul>
+          <li class="menu-item active" data-tab="dashboard">
+            <a href="#"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+          </li>
+          <li class="menu-item" data-tab="settings">
+            <a href="#"><i class="fa-solid fa-sliders"></i> Alarm Settings</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Sidebar Footer / User Profile -->
+      <div class="sidebar-footer">
+        <div class="user-profile">
+          <div class="avatar">
+            <i class="fa-solid fa-user-shield"></i>
+          </div>
+          <div class="user-info">
+            <span class="user-name" id="user-display">Tenant Admin</span>
+            <span class="user-role">ThingsBoard User</span>
+          </div>
+        </div>
+        <button id="logout-btn" class="btn btn-icon-only" title="Logout">
+          <i class="fa-solid fa-right-from-bracket"></i>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+      <!-- Top Header -->
+      <header class="main-header">
+        <div class="header-title">
+          <h1>Environmental Dashboard</h1>
+          <p id="current-device-display">No device selected</p>
+        </div>
+        <div class="header-actions">
+          <!-- Theme Toggle Button -->
+          <button id="theme-toggle-btn" class="theme-toggle-btn" title="Switch Light/Dark Mode">
+            <i class="fa-solid fa-moon"></i>
+            <span class="theme-btn-text">Dark</span>
+          </button>
+          <!-- Connection Status Badge -->
+          <div id="connection-status" class="status-badge disconnected">
+            <span class="status-dot"></span>
+            <span class="status-text">Disconnected</span>
+          </div>
+          <!-- Current Time -->
+          <div class="time-badge">
+            <i class="fa-regular fa-clock"></i>
+            <span id="time-display">00:00:00</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- TAB: DASHBOARD -->
+      <section id="tab-dashboard" class="tab-content active">
+        <!-- Nodes Overview Section -->
+        <div class="nodes-overview-section">
+          <div class="nodes-overview-header">
+            <h3><i class="fa-solid fa-microchip"></i> Nodes Overview</h3>
+            <div class="header-node-dropdown">
+              <label for="header-node-select"><i class="fa-solid fa-filter"></i> Filter Node:</label>
+              <div class="select-container compact-select">
+                <select id="header-node-select">
+                  <option value="" disabled selected>-- Select Node --</option>
+                </select>
+                <i class="fa-solid fa-chevron-down select-arrow"></i>
+              </div>
+            </div>
+          </div>
+          <div class="nodes-overview-grid" id="nodes-overview-container">
+            <!-- Dynamically populated node cards -->
+          </div>
+        </div>
+
+        <section class="live-risk" id="live-risk" aria-labelledby="live-risk-title">
+          <div class="live-risk-header">
+            <div>
+              <h3 id="live-risk-title"><i class="fa-solid fa-bell" aria-hidden="true"></i> Cảnh báo nguy cơ môi trường</h3>
+              <p id="live-risk-status" role="status">Đang chờ số đo để đánh giá.</p>
+            </div>
+            <time id="live-risk-time" hidden></time>
+          </div>
+          <ul id="live-risk-alerts" class="live-risk-alerts" hidden></ul>
+          <p id="live-risk-note" class="live-risk-note" hidden></p>
+        </section>
+
+        <!-- Metrics Grid -->
+        <div class="metrics-grid">
+          <!-- CARD: TEMPERATURE -->
+          <div class="metric-card" id="card-temperature">
+            <div class="card-glow"></div>
+            <div class="metric-header">
+              <div class="metric-title-group">
+                <span class="metric-label">Temperature</span>
+                <span class="metric-threshold-hint" id="threshold-hint-temp">Limit: 35°C</span>
+                <span class="model-risk-tag" hidden>Chỉ số nguy cơ</span>
+              </div>
+              <div class="metric-icon bg-red-gradient">
+                <i class="fa-solid fa-temperature-half"></i>
+              </div>
+            </div>
+            <div class="metric-body">
+              <div class="metric-value"><span id="val-temp">--</span><span class="metric-unit">°C</span></div>
+              <div class="gauge-container">
+                <div class="gauge-bar" id="gauge-temp" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="metric-footer">
+              <span class="status-badge-inline" id="status-temp"><i class="fa-solid fa-clock"></i> Waiting for data</span>
+              <span class="extreme-values">Min/Max: <span id="min-temp">--</span>/<span id="max-temp">--</span></span>
+            </div>
+          </div>
+
+          <!-- CARD: HUMIDITY -->
+          <div class="metric-card" id="card-humidity">
+            <div class="card-glow"></div>
+            <div class="metric-header">
+              <div class="metric-title-group">
+                <span class="metric-label">Humidity</span>
+                <span class="metric-threshold-hint" id="threshold-hint-humi">Limit: 30-80%</span>
+                <span class="model-risk-tag" hidden>Chỉ số nguy cơ</span>
+              </div>
+              <div class="metric-icon bg-blue-gradient">
+                <i class="fa-solid fa-droplet"></i>
+              </div>
+            </div>
+            <div class="metric-body">
+              <div class="metric-value"><span id="val-humi">--</span><span class="metric-unit">%</span></div>
+              <div class="gauge-container">
+                <div class="gauge-bar" id="gauge-humi" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="metric-footer">
+              <span class="status-badge-inline" id="status-humi"><i class="fa-solid fa-clock"></i> Waiting for data</span>
+              <span class="extreme-values">Min/Max: <span id="min-humi">--</span>/<span id="max-humi">--</span></span>
+            </div>
+          </div>
+
+          <!-- CARD: CO2 -->
+          <div class="metric-card" id="card-co2">
+            <div class="card-glow"></div>
+            <div class="metric-header">
+              <div class="metric-title-group">
+                <span class="metric-label">CO₂ Level</span>
+                <span class="metric-threshold-hint" id="threshold-hint-co2">Limit: 1000 ppm</span>
+                <span class="model-risk-tag" hidden>Chỉ số nguy cơ</span>
+              </div>
+              <div class="metric-icon bg-purple-gradient">
+                <i class="fa-solid fa-cloud"></i>
+              </div>
+            </div>
+            <div class="metric-body">
+              <div class="metric-value"><span id="val-co2">--</span><span class="metric-unit"> ppm</span></div>
+              <div class="gauge-container">
+                <div class="gauge-bar" id="gauge-co2" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="metric-footer">
+              <span class="status-badge-inline" id="status-co2"><i class="fa-solid fa-clock"></i> Waiting for data</span>
+              <span class="extreme-values">Min/Max: <span id="min-co2">--</span>/<span id="max-co2">--</span></span>
+            </div>
+          </div>
+
+          <!-- CARD: AQI -->
+          <div class="metric-card" id="card-aqi">
+            <div class="card-glow"></div>
+            <div class="metric-header">
+              <div class="metric-title-group">
+                <span class="metric-label">AQI Index</span>
+                <span class="metric-threshold-hint" id="threshold-hint-aqi">Limit: 100</span>
+              </div>
+              <div class="metric-icon bg-cyan-gradient">
+                <i class="fa-solid fa-leaf"></i>
+              </div>
+            </div>
+            <div class="metric-body">
+              <div class="metric-value"><span id="val-aqi">--</span><span class="metric-unit"> AQI</span></div>
+              <div class="gauge-container">
+                <div class="gauge-bar" id="gauge-aqi" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="metric-footer">
+              <span class="status-badge-inline" id="status-aqi"><i class="fa-solid fa-clock"></i> Waiting for data</span>
+              <span class="extreme-values">Min/Max: <span id="min-aqi">--</span>/<span id="max-aqi">--</span></span>
+            </div>
+          </div>
+
+          <!-- CARD: TVOC -->
+          <div class="metric-card" id="card-tvoc">
+            <div class="card-glow"></div>
+            <div class="metric-header">
+              <div class="metric-title-group">
+                <span class="metric-label">TVOC</span>
+                <span class="metric-threshold-hint" id="threshold-hint-tvoc">Limit: 3.0 mg/m³</span>
+              </div>
+              <div class="metric-icon bg-pink-gradient">
+                <i class="fa-solid fa-fill-drip"></i>
+              </div>
+            </div>
+            <div class="metric-body">
+              <div class="metric-value"><span id="val-tvoc">--</span><span class="metric-unit"> mg/m³</span></div>
+              <div class="gauge-container">
+                <div class="gauge-bar" id="gauge-tvoc" style="width: 0%"></div>
+              </div>
+            </div>
+            <div class="metric-footer">
+              <span class="status-badge-inline" id="status-tvoc"><i class="fa-solid fa-clock"></i> Waiting for data</span>
+              <span class="extreme-values">Min/Max: <span id="min-tvoc">--</span>/<span id="max-tvoc">--</span></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Charts & Log Row -->
+        <div class="dashboard-grid">
+          <!-- CHART SECTION -->
+          <div class="chart-panel">
+            <div class="panel-header">
+              <h3>Telemetry Trends</h3>
+              <div class="chart-tabs">
+                <button class="chart-tab-btn active" data-chart-group="allmetrics"><i class="fa-solid fa-layer-group"></i> All 5 Metrics (Combined)</button>
+                <button class="chart-tab-btn" data-chart-group="temphumi">Temp & Humidity</button>
+                <button class="chart-tab-btn" data-chart-group="airquality">Air Quality (CO₂, AQI, TVOC)</button>
+              </div>
+            </div>
+            <div class="chart-wrapper">
+              <div id="main-timeseries-chart"></div>
+            </div>
+          </div>
+
+          <!-- WARNINGS / ALERTS PANEL -->
+          <div class="alerts-panel">
+            <div class="panel-header">
+              <h3>Alert & Notification Log</h3>
+              <button class="btn btn-small btn-clear-alerts" id="clear-alerts-btn">Clear Log</button>
+            </div>
+            <div class="alerts-log-container">
+              <ul class="alerts-list" id="alerts-list">
+                <li class="alert-empty-state">
+                  <i class="fa-regular fa-bell-slash"></i>
+                  <p>No alerts triggered. System operating normally.</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: SETTINGS -->
+      <section id="tab-settings" class="tab-content">
+        <div class="settings-card">
+          <div class="settings-header">
+            <h3><i class="fa-solid fa-sliders"></i> Alarm Settings</h3>
+            <p>Customize environmental safety thresholds. Breaching these limits will trigger audio and visual alerts.</p>
+          </div>
+          
+          <form id="settings-form">
+            <div class="settings-grid">
+              <!-- Temperature Settings -->
+              <div class="setting-item">
+                <div class="setting-title">
+                  <i class="fa-solid fa-temperature-half text-red"></i>
+                  <span>Temperature Thresholds (°C)</span>
+                </div>
+                <div class="setting-inputs">
+                  <div class="form-group-inline">
+                    <label>Min Limit</label>
+                    <input type="number" id="threshold-temp-min" step="0.1" value="15.0" required>
+                  </div>
+                  <div class="form-group-inline">
+                    <label>Max Limit</label>
+                    <input type="number" id="threshold-temp-max" step="0.1" value="35.0" required>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Humidity Settings -->
+              <div class="setting-item">
+                <div class="setting-title">
+                  <i class="fa-solid fa-droplet text-blue"></i>
+                  <span>Humidity Thresholds (%)</span>
+                </div>
+                <div class="setting-inputs">
+                  <div class="form-group-inline">
+                    <label>Min Limit</label>
+                    <input type="number" id="threshold-humi-min" step="1" value="30" required>
+                  </div>
+                  <div class="form-group-inline">
+                    <label>Max Limit</label>
+                    <input type="number" id="threshold-humi-max" step="1" value="80" required>
+                  </div>
+                </div>
+              </div>
+
+              <!-- CO2 Settings -->
+              <div class="setting-item">
+                <div class="setting-title">
+                  <i class="fa-solid fa-cloud text-purple"></i>
+                  <span>CO₂ Max Threshold (ppm)</span>
+                </div>
+                <div class="setting-inputs">
+                  <div class="form-group-inline">
+                    <label>Max Limit</label>
+                    <input type="number" id="threshold-co2-max" step="1" value="1000" required>
+                  </div>
+                </div>
+              </div>
+
+              <!-- AQI Settings -->
+              <div class="setting-item">
+                <div class="setting-title">
+                  <i class="fa-solid fa-leaf text-cyan"></i>
+                  <span>AQI Max Threshold</span>
+                </div>
+                <div class="setting-inputs">
+                  <div class="form-group-inline">
+                    <label>Max Limit</label>
+                    <input type="number" id="threshold-aqi-max" step="1" value="100" required>
+                  </div>
+                </div>
+              </div>
+
+              <!-- TVOC Settings -->
+              <div class="setting-item">
+                <div class="setting-title">
+                  <i class="fa-solid fa-fill-drip text-pink"></i>
+                  <span>TVOC Max Threshold (mg/m³)</span>
+                </div>
+                <div class="setting-inputs">
+                  <div class="form-group-inline">
+                    <label>Max Limit</label>
+                    <input type="number" id="threshold-tvoc-max" step="0.1" value="3.0" required>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Sound Toggle -->
+              <div class="setting-item setting-toggle-item">
+                <div class="setting-title">
+                  <i class="fa-solid fa-volume-high text-yellow"></i>
+                  <span>Sound Alarm Alerts</span>
+                </div>
+                <div class="setting-inputs">
+                  <label class="switch-toggle">
+                    <input type="checkbox" id="settings-sound-alarm" checked>
+                    <span class="slider-round"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <div class="settings-actions">
+              <button type="submit" class="btn btn-primary">Save Settings</button>
+              <button type="button" class="btn btn-secondary" id="reset-settings-btn">Reset Defaults</button>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <button id="pig-chat-launcher" class="pig-chat-launcher" aria-controls="pig-chat-panel" aria-expanded="false" aria-label="Mở trợ lý chuồng nuôi" hidden>
+    <i class="fa-solid fa-comments" aria-hidden="true"></i><span>Trợ lý chuồng nuôi</span>
+  </button>
+  <section id="pig-chat-panel" class="pig-chat-panel" aria-label="Trợ lý kiến thức và nguy cơ môi trường" hidden>
+    <header class="pig-chat-header">
+      <div><strong>Trợ lý chuồng nuôi</strong></div>
+      <div><button id="pig-chat-clear" type="button" aria-label="Xóa hội thoại" title="Xóa hội thoại"><i class="fa-solid fa-trash-can" aria-hidden="true"></i></button>
+      <button id="pig-chat-close" type="button" aria-label="Đóng trợ lý">×</button></div>
+    </header>
+    <div id="pig-chat-messages" class="pig-chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+    <div class="pig-chat-actions">
+      <button type="button" data-chat-example="knowledge">PED là gì?</button>
+      <button type="button" data-chat-example="conditions">Ví dụ điều kiện</button>
+      <button type="button" id="pig-chat-snapshot">Phân tích số đo đang xem</button>
+    </div>
+    <div id="pig-chat-attachment" class="pig-chat-attachment" hidden>
+      <img id="pig-chat-attachment-preview" alt="Ảnh đã chọn để gửi">
+      <div><span id="pig-chat-attachment-name"></span><small>Ảnh chỉ được gửi khi bạn nhấn Gửi.</small></div>
+      <button id="pig-chat-attachment-remove" type="button" aria-label="Bỏ ảnh đã chọn" title="Bỏ ảnh">×</button>
+    </div>
+    <p id="pig-chat-upload-status" class="pig-chat-upload-status" role="status" aria-live="polite" hidden></p>
+    <form id="pig-chat-form" class="pig-chat-form">
+      <input id="pig-chat-image" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+      <button id="pig-chat-attach" class="pig-chat-attach" type="button" aria-label="Thêm ảnh lợn" title="Thêm ảnh lợn (JPG, PNG, WebP)"><i class="fa-solid fa-image" aria-hidden="true"></i></button>
+      <label class="pig-chat-sr" for="pig-chat-input">Câu hỏi của bạn</label>
+      <textarea id="pig-chat-input" rows="2" maxlength="3000" placeholder="Hỏi về bệnh, nhập điều kiện chuồng hoặc thêm ảnh lợn…"></textarea>
+      <button id="pig-chat-send" type="submit" aria-label="Gửi câu hỏi"><i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
+    </form>
+  </section>
+
+  <!-- Custom Scripts -->
+  <script src="js/app.js"></script>
+  <script src="js/live-risk.js"></script>
+  <script src="js/chat.js"></script>
+</body>
+</html>

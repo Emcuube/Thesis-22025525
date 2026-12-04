@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+password.txt
+.runtime/
+
+# Reports at the app root are not part of the web deployment.
+/*.pdf
+/*.docx
+/~$*
+/Bao_Cao_Thuc_Tap_Tot_Nghiep.md

@@ -1,0 +1,79 @@
+{
+  "model_version": "tabm-environmental-risk-v3",
+  "rule_version": "environmental-risk-2.0.0",
+  "seed": 42,
+  "model_name": "TabM",
+  "architecture": "tabm",
+  "network_config": {
+    "n_blocks": 2,
+    "d_block": 64,
+    "dropout": 0.1,
+    "k": 8
+  },
+  "best_epoch": 158,
+  "epochs_run": 160,
+  "validation_loss": 0.08802863955497742,
+  "training_seconds": 17.83,
+  "n_training_rows": 11839,
+  "n_validation_rows": 2105,
+  "label_source": "environmental_rule_with_assumed_context",
+  "clinical_ground_truth_rows": 0,
+  "class_weights": [
+    [
+      2.168130874633789,
+      0.33369413018226624,
+      0.49817508459091187
+    ],
+    [
+      1.4887452125549316,
+      0.6319658756256104,
+      0.8792892694473267
+    ],
+    [
+      1.2991026639938354,
+      0.6362883448600769,
+      1.0646089315414429
+    ],
+    [
+      0.7164009809494019,
+      0.9403235912322998,
+      1.3432753086090088
+    ]
+  ],
+  "untrained_heads": [],
+  "training_ranges": {
+    "temperature_c": [
+      18.01112731535668,
+      37.988171720426244
+    ],
+    "humidity_pct": [
+      40.01572042486362,
+      99.93473846297215
+    ],
+    "co2_ppm": [
+      400.79853787337925,
+      5998.755622858929
+    ],
+    "age_days": [
+      0.0,
+      730.0
+    ],
+    "weight_kg": [
+      0.801,
+      239.851
+    ],
+    "floor_wet": [
+      0.0,
+      1.0
+    ],
+    "adverse_hours": [
+      0.0,
+      12.0
+    ]
+  },
+  "selection_uses_test": false,
+  "validation_weights": {
+    "validation_measured_context": 0.7,
+    "validation_synthetic": 0.3
+  }
+}

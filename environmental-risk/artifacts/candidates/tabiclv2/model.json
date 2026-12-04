@@ -1,0 +1,123 @@
+{
+  "format": "tabicl_v2",
+  "rule_version": "environmental-risk-2.0.0",
+  "features": [
+    "temperature_c",
+    "humidity_pct",
+    "co2_ppm",
+    "age_days",
+    "weight_kg",
+    "floor_wet",
+    "adverse_hours"
+  ],
+  "diseases": [
+    "app",
+    "ped",
+    "ecoli",
+    "heat_stress"
+  ],
+  "encoder": {
+    "median": [
+      26.80072021484375,
+      86.53099822998047,
+      587.5834350585938,
+      40.0,
+      12.690999984741211,
+      0.0,
+      6.0
+    ],
+    "mean": [
+      28.2567195892334,
+      83.83812713623047,
+      1077.24609375,
+      105.42503356933594,
+      43.428565979003906,
+      0.3230847120285034,
+      5.496747970581055
+    ],
+    "scale": [
+      3.393061637878418,
+      12.984079360961914,
+      1248.829345703125,
+      157.07862854003906,
+      59.285587310791016,
+      0.4676547348499298,
+      4.1953887939453125
+    ]
+  },
+  "metadata": {
+    "model_name": "TabICLv2",
+    "algorithm": "tabicl_v2",
+    "model_version": "tabiclv2-environmental-risk-v3",
+    "rule_version": "environmental-risk-2.0.0",
+    "seed": 42,
+    "training_seconds": 7.533214,
+    "n_training_rows": 11839,
+    "n_validation_rows": 2105,
+    "head_training_rows": {
+      "app": 3170,
+      "ped": 4661,
+      "ecoli": 4860,
+      "heat_stress": 4996
+    },
+    "untrained_heads": [],
+    "checkpoint_version": "tabicl-classifier-v2-20260212.ckpt",
+    "fit_kind": "frozen_pretrained_in_context_learning_with_representation_cache",
+    "startup_note": "Loading restores training context and rebuilds the representation cache once; no gradient training.",
+    "label_source": "environmental_rule_with_assumed_context",
+    "clinical_ground_truth_rows": 0,
+    "training_ranges": {
+      "temperature_c": [
+        18.01112731535668,
+        37.988171720426244
+      ],
+      "humidity_pct": [
+        40.01572042486362,
+        99.93473846297215
+      ],
+      "co2_ppm": [
+        400.79853787337925,
+        5998.755622858929
+      ],
+      "age_days": [
+        0.0,
+        730.0
+      ],
+      "weight_kg": [
+        0.801,
+        239.851
+      ],
+      "floor_wet": [
+        0.0,
+        1.0
+      ],
+      "adverse_hours": [
+        0.0,
+        12.0
+      ]
+    },
+    "selection_uses_test": false,
+    "validation_weights": {
+      "validation_measured_context": 0.7,
+      "validation_synthetic": 0.3
+    }
+  },
+  "config": {
+    "n_estimators": 2,
+    "device": "cpu",
+    "n_jobs": 2,
+    "kv_cache": "repr",
+    "use_amp": false,
+    "use_fa3": false,
+    "allow_auto_download": false,
+    "checkpoint_version": "tabicl-classifier-v2-20260212.ckpt"
+  },
+  "heads": [
+    "model_context/app.npz",
+    "model_context/ped.npz",
+    "model_context/ecoli.npz",
+    "model_context/heat_stress.npz"
+  ],
+  "checkpoint": "../../checkpoints/tabicl-v2.ckpt",
+  "persistence_note": "Frozen pretrained checkpoint + numeric labelled context; cache rebuilt at startup."
+}

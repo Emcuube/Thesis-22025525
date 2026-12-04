@@ -1,0 +1,7 @@
+{
+  "model": "TabICLv2",
+  "checkpoint_version": "tabicl-classifier-v2-20260212.ckpt",
+  "source": "https://huggingface.co/jingang/TabICL/resolve/main/tabicl-classifier-v2-20260212.ckpt",
+  "sha256": "bdc7dbd5e4ff21f8f0456fcf90c6b7cdf72dbea960f2d05b19bec19f9b3d4ed0",
+  "license_file": "TabICL-LICENSE.txt"
+}

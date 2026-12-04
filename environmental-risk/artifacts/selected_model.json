@@ -1,0 +1,20 @@
+{
+  "format": "selected_model",
+  "model_name": "XGBoost",
+  "artifact": "candidates/xgboost/model.joblib",
+  "rule_version": "environmental-risk-2.0.0",
+  "selected_before_test": true,
+  "selection": {
+    "weights": {
+      "validation_measured_context": 0.7,
+      "validation_synthetic": 0.3
+    },
+    "metric": "mean Macro-F1 across 4 risks",
+    "tie_f1_tolerance": 0.005,
+    "tie_breakers": [
+      "warning_recall",
+      "warm_request_latency",
+      "model_name"
+    ]
+  }
+}

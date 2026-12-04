@@ -1,0 +1,17 @@
+{
+  "name": "thingsboard-telemetry-dashboard",
+  "version": "1.0.0",
+  "description": "Real-time ThingsBoard Telemetry Dashboard for tracking environmental indices",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "start:local": "node scripts/start-local.cjs",
+    "dev": "node server.js",
+    "test": "node --test test/*.test.cjs"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  },
+  "private": true
+}

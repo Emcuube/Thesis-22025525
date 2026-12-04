@@ -1,0 +1,12 @@
+# Python 3.12; serve the selected XGBoost artifact without training all candidates.
+# Shared model.py currently imports torch and tabm, so both remain required.
+numpy==2.5.4
+pandas==2.3.3
+scikit-learn==1.9.1
+torch==2.15.0
+tabm==0.0.3
+xgboost==3.4.1
+fastapi==0.162.0
+uvicorn==0.54.0
+httpx==0.28.1
+joblib==1.6.0

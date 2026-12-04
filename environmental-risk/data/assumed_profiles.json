@@ -1,0 +1,51 @@
+[
+  {
+    "profile_id": "piglet_week1",
+    "age_days": 3,
+    "weight_kg": 2,
+    "floor_wet": false,
+    "adverse_hours": 0.0
+  },
+  {
+    "profile_id": "piglet_week2",
+    "age_days": 10,
+    "weight_kg": 5,
+    "floor_wet": false,
+    "adverse_hours": 0.0
+  },
+  {
+    "profile_id": "piglet_week3",
+    "age_days": 18,
+    "weight_kg": 7,
+    "floor_wet": false,
+    "adverse_hours": 0.0
+  },
+  {
+    "profile_id": "weaned",
+    "age_days": 28,
+    "weight_kg": 10,
+    "floor_wet": false,
+    "adverse_hours": 0.0
+  },
+  {
+    "profile_id": "grower",
+    "age_days": 90,
+    "weight_kg": 40,
+    "floor_wet": false,
+    "adverse_hours": 0.0
+  },
+  {
+    "profile_id": "finisher",
+    "age_days": 150,
+    "weight_kg": 80,
+    "floor_wet": false,
+    "adverse_hours": 0.0
+  },
+  {
+    "profile_id": "sow",
+    "age_days": 400,
+    "weight_kg": 180,
+    "floor_wet": false,
+    "adverse_hours": 0.0
+  }
+]

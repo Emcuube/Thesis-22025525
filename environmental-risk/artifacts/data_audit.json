@@ -1,0 +1,21 @@
+{
+  "source_sha256": "090a0555dab5519ab1578eccced70140516fe44059df003925d4993ccbe450b6",
+  "raw_rows": 5539,
+  "sensor_invalid_values": {
+    "temperature_c": 0,
+    "humidity_pct": 0,
+    "co2_ppm": 0
+  },
+  "sensor_missing_values": {
+    "temperature_c": 1,
+    "humidity_pct": 1,
+    "co2_ppm": 1
+  },
+  "valid_environment_rows": 5539,
+  "unique_environment_states": 72,
+  "devices": {
+    "P1": 2779,
+    "P2": 2760
+  },
+  "unknown_context_rows": 5539
+}

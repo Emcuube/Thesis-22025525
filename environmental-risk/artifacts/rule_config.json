@@ -1,0 +1,102 @@
+{
+  "rule_version": "environmental-risk-2.0.0",
+  "config": {
+    "units": {
+      "temperature_c": "degC",
+      "humidity_pct": "%RH",
+      "co2_ppm": "ppm",
+      "age_days": "days",
+      "weight_kg": "kg",
+      "adverse_hours": "hours"
+    },
+    "app": {
+      "age_min_days": 60.0,
+      "age_max_days": 180.0,
+      "weight_min_kg": 20.0,
+      "weight_max_kg": 100.0,
+      "small_pig_temperature_c": [
+        20.0,
+        26.0
+      ],
+      "large_pig_temperature_c": [
+        18.0,
+        24.0
+      ],
+      "large_pig_min_weight_kg": 60.0,
+      "warning_co2_ppm": 3000.0,
+      "high_co2_ppm": 5000.0,
+      "warning_humidity_pct": 75.0,
+      "high_humidity_pct": 85.0,
+      "prolonged_adverse_hours": 6.0,
+      "warning_logic": "CO2 >= 3000 OR RH > 75 OR temperature outside applicable band",
+      "high_logic": "CO2 >= 5000 OR (RH > 85 AND adverse_hours >= 6)"
+    },
+    "ped": {
+      "max_age_days": 21.0,
+      "newborn_max_age_days": 7.0,
+      "age_temperature_bands": [
+        [
+          7.0,
+          30.0,
+          32.0
+        ],
+        [
+          14.0,
+          28.0,
+          32.0
+        ],
+        [
+          21.0,
+          26.0,
+          28.0
+        ]
+      ],
+      "warning_humidity_pct": 75.0,
+      "high_humidity_pct": 85.0,
+      "newborn_high_cold_temperature_c": 28.0,
+      "warning_logic": "temperature below age band OR RH > 75 OR wet floor",
+      "high_logic": "(age <= 7 AND temperature < 28) OR (RH > 85 AND wet floor)"
+    },
+    "ecoli": {
+      "max_age_days": 21.0,
+      "age_temperature_bands": [
+        [
+          7.0,
+          32.0,
+          34.0
+        ],
+        [
+          14.0,
+          28.0,
+          32.0
+        ],
+        [
+          21.0,
+          26.0,
+          28.0
+        ]
+      ],
+      "warning_humidity_pct": 75.0,
+      "high_humidity_pct": 85.0,
+      "high_cold_deficit_c": 2.0,
+      "warning_logic": "temperature below age band OR RH > 75",
+      "high_logic": "temperature <= age minimum - 2 AND RH > 85"
+    },
+    "heat_stress": {
+      "min_weight_kg": 20.0,
+      "min_age_days": 60.0,
+      "warning_temperature_c": 27.0,
+      "high_temperature_c": 32.0,
+      "warning_logic": "temperature > 27",
+      "high_logic": "temperature >= 32"
+    },
+    "interpretation_notes": [
+      "Environmental risk labels do not establish pathogen exposure or disease.",
+      "APP applies to the table's 20–100 kg or 60–180 day profiles.",
+      "PED is limited to the first 21 days for this prototype; its week 2–3 temperature bands are project assumptions.",
+      "The 6-hour prolonged exposure threshold is a project assumption, not a diagnostic threshold.",
+      "Heat-stress high warning starts at 32 degC for the defined grower/adult profiles.",
+      "Known out-of-profile context is not_applicable, not a declaration that the animal cannot have the disease."
+    ]
+  }
+}

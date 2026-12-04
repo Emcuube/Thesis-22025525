@@ -1,0 +1,17 @@
+# Python 3.12; training notebook + local prediction API
+numpy==2.5.4
+pandas==2.3.3
+matplotlib==3.11.2
+scikit-learn==1.9.1
+ipykernel==7.4.0
+torch==2.15.0
+tabm==0.0.3
+fastapi==0.162.0
+uvicorn==0.54.0
+httpx==0.28.1
+nbformat==5.11.1
+nbclient==0.11.0
+catboost==1.2.10
+xgboost==3.4.1
+tabicl==2.2.0
+joblib==1.6.0

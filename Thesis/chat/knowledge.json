@@ -1,0 +1,397 @@
+[
+  {
+    "id": "app",
+    "title": "Viêm phổi – màng phổi (APP)",
+    "aliases": [
+      "app",
+      "viem phoi",
+      "mang phoi",
+      "ho",
+      "kho tho"
+    ],
+    "summary": "APP liên quan vi khuẩn Actinobacillus pleuropneumoniae. Lợn có thể sốt, bỏ ăn, khó thở; thể nặng có thể chết đột ngột. Cần khám và xét nghiệm để phân biệt với bệnh hô hấp khác. Điều kiện thông khí hoặc độ ẩm bất lợi chỉ là yếu tố môi trường, không chứng minh có mầm bệnh.",
+    "care": "Theo dõi đàn, hạn chế tiếp xúc giữa nhóm bệnh và nhóm khỏe, duy trì vệ sinh và thông khí phù hợp. Khó thở rõ hoặc chết đột ngột cần liên hệ bác sĩ thú y sớm; thuốc phải do thú y lựa chọn.",
+    "source": "University of Minnesota — Swine Diseases",
+    "url": "https://open.lib.umn.edu/swinedisease/chapter/pleuropneumonia-due-to-actinobacillus-spp/",
+    "checked_on": "2026-11-07"
+  },
+  {
+    "id": "ped",
+    "title": "Tiêu chảy dịch tễ ở lợn (PED)",
+    "aliases": [
+      "ped",
+      "tieu chay",
+      "non",
+      "coronavirus"
+    ],
+    "summary": "PED do virus gây bệnh đường ruột, lây chủ yếu qua phân và vật dụng hoặc môi trường nhiễm bẩn. Lợn con có thể tiêu chảy, nôn và mất nước nặng. Dấu hiệu giống nhiều bệnh khác; RT-PCR giúp xác định tác nhân. Nhiệt độ thấp hoặc nền ướt không đủ để chẩn đoán PED.",
+    "care": "Giữ khu lợn con khô và đủ ấm, làm sạch dụng cụ và kiểm soát di chuyển giữa các khu. Lợn con tiêu chảy nhiều hoặc suy yếu cần được thú y đánh giá sớm; không tự coi kháng sinh là thuốc trị virus.",
+    "source": "University of Minnesota — Coronaviruses: TGE and PED",
+    "url": "https://open.lib.umn.edu/swinedisease/chapter/coronaviruses-tge-and-ped/",
+    "checked_on": "2026-11-07"
+  },
+  {
+    "id": "ecoli",
+    "title": "Tiêu chảy liên quan E. coli / phân trắng lợn con",
+    "aliases": [
+      "e coli",
+      "ecoli",
+      "phan trang",
+      "etec",
+      "colibacillosis",
+      "tieu chay"
+    ],
+    "summary": "Một số chủng E. coli sinh độc tố gây tiêu chảy ở lợn con. Biểu hiện có thể là tiêu chảy phân loãng, mất nước và yếu; màu phân không đủ xác định tác nhân. Xét nghiệm mẫu phân hoặc mô hỗ trợ chẩn đoán phân biệt với bệnh do virus và các tác nhân khác.",
+    "care": "Giữ ô nuôi sạch, khô, hạn chế nhiễm phân và giúp lợn con nhận đủ sữa đầu. Thú y cần đánh giá khi tiêu chảy nặng, lợn yếu hoặc nhiều con cùng mắc; điều trị dựa vào tác nhân và tình trạng đàn.",
+    "source": "University of Minnesota — Colibacillosis",
+    "url": "https://open.lib.umn.edu/swinedisease/chapter/colibacillosis/",
+    "checked_on": "2026-11-07"
+  },
+  {
+    "id": "heat_stress",
+    "title": "Stress nhiệt ở lợn",
+    "aliases": [
+      "stress nhiet",
+      "nong",
+      "nhiet do cao",
+      "giai nhiet",
+      "thong gio",
+      "nong am"
+    ],
+    "summary": "Lợn dễ chịu ảnh hưởng của nóng vì khả năng thoát nhiệt bằng mồ hôi hạn chế. Nhu cầu nhiệt thay đổi theo tuổi và khối lượng; độ ẩm cao làm việc tản nhiệt khó hơn. Stress nhiệt là vấn đề sức khỏe do môi trường, không phải bằng chứng về một bệnh truyền nhiễm.",
+    "care": "Kiểm tra nguồn nước, thông khí, mật độ nuôi và biện pháp làm mát phù hợp. Lợn thở gấp nhiều, yếu hoặc có biểu hiện nghiêm trọng cần được thú y đánh giá. Không áp dụng cùng một nhiệt độ tối ưu cho lợn sơ sinh và lợn lớn.",
+    "source": "University of Minnesota Extension — Swine & U",
+    "url": "https://blog-swine.extension.umn.edu/2026/07/swine-u-working-through-summer-heat.html",
+    "checked_on": "2026-11-07"
+  },
+  {
+    "id": "asf",
+    "title": "Dịch tả lợn châu Phi (ASF)",
+    "aliases": [
+      "asf",
+      "dich ta lon chau phi",
+      "dich ta heo chau phi",
+      "dich ta chau phi",
+      "chau phi"
+    ],
+    "summary": "Dịch tả lợn châu Phi là bệnh virus nghiêm trọng ở lợn nhà và lợn rừng. Lây truyền có thể liên quan động vật nhiễm bệnh, sản phẩm thịt nhiễm mầm bệnh và vật dụng nhiễm bẩn. Không thể xác định ASF bằng nhiệt độ, độ ẩm hoặc CO₂ trong chuồng.",
+    "care": "Khi nghi ngờ có ổ dịch, hạn chế di chuyển lợn và vật dụng giữa các khu, liên hệ thú y để được hướng dẫn lấy mẫu và xử lý. Model hiện tại của project chưa có đầu ra ASF.",
+    "source": "WOAH — African swine fever",
+    "url": "https://www.woah.org/en/disease/african-swine-fever/",
+    "checked_on": "2026-11-07"
+  },
+  {
+    "id": "general",
+    "title": "Tìm hiểu sức khỏe đàn lợn",
+    "aliases": [],
+    "summary": "Có thể tìm hiểu nguyên nhân triệu chứng, dấu hiệu của từng bệnh, cách chăm sóc hoặc phòng bệnh cho đàn lợn. Thông tin về tuổi, số con mắc, thời gian xuất hiện và biểu hiện đi kèm giúp trả lời sát tình huống hơn.",
+    "care": "Bạn mô tả điều đang xảy ra hoặc tên bệnh muốn hỏi nhé. Nếu là triệu chứng, cho biết lợn bao nhiêu tuổi, một con hay cả đàn và biểu hiện bắt đầu khi nào.",
+    "source": "Cornell University — Porcine diagnostic plans",
+    "url": "https://www.vet.cornell.edu/animal-health-diagnostic-center/diagnostic-services/diagnostic-plans-and-panels/porcine-diagnostic-plans-and-panels",
+    "checked_on": "2026-11-07"
+  },
+  {
+    "id": "overview",
+    "title": "Các nhóm bệnh và vấn đề sức khỏe ở lợn",
+    "aliases": [],
+    "summary": "Lợn có thể mắc nhiều bệnh; có thể chia thành các nhóm dễ nhớ:\n• Hô hấp: viêm phổi – màng phổi APP, suyễn lợn do Mycoplasma, cúm lợn; thường liên quan ho hoặc khó thở.\n• Tiêu hóa: PED, tiêu chảy do E. coli, cầu trùng, viêm ruột và hồng lỵ.\n• Bệnh virus toàn thân/sinh sản: dịch tả lợn châu Phi (ASF), dịch tả lợn cổ điển (CSF), tai xanh (PRRS).\n• Da và ký sinh trùng: ghẻ, rận, viêm da.\n• Vấn đề môi trường: stress nhiệt, không phải bệnh truyền nhiễm.",
+    "care": "Bạn muốn tìm hiểu bệnh nào, hay đàn đang có biểu hiện ho, tiêu chảy, sốt hoặc bỏ ăn? Biết tuổi lợn và biểu hiện cụ thể sẽ giúp định hướng thông tin phù hợp hơn.",
+    "source": "University of Minnesota — Swine Diseases (tổng quan các chương)",
+    "url": "https://open.lib.umn.edu/swinedisease/",
+    "checked_on": "2026-11-07"
+  },
+  {
+    "id": "prrs",
+    "title": "Tai xanh — Hội chứng rối loạn sinh sản và hô hấp (PRRS)",
+    "aliases": [
+      "prrs",
+      "tai xanh",
+      "roi loan sinh san"
+    ],
+    "summary": "PRRS là bệnh do virus, ảnh hưởng sinh sản ở lợn nái và hô hấp ở lợn non. Có thể gặp sảy thai, thai chết lưu, lợn con yếu, sốt, bỏ ăn hoặc khó thở. Tai xanh chỉ là một biểu hiện có thể có, không phải con nào mắc PRRS cũng xanh tai.",
+    "care": "Quản lý nguồn nhập đàn, cách ly đàn mới, theo dõi sinh sản và hô hấp. Biện pháp vaccine và kiểm soát cần phù hợp tình trạng đàn. Cảm biến chuồng không xác định được nhiễm PRRS.",
+    "source": "WOAH — Porcine reproductive and respiratory syndrome",
+    "url": "https://www.woah.org/en/disease/porcine-reproductive-and-respiratory-syndrome/",
+    "checked_on": "2026-11-07"
+  },
+  {
+    "id": "csf",
+    "title": "Dịch tả lợn cổ điển (CSF)",
+    "aliases": [
+      "csf",
+      "dich ta lon co dien",
+      "dich ta heo co dien",
+      "dich ta co dien"
+    ],
+    "summary": "CSF là bệnh virus lây ở lợn, khác với dịch tả lợn châu Phi. Có thể gây sốt, bỏ ăn, yếu, táo bón rồi tiêu chảy và đổi màu da. Biểu hiện có thể giống ASF nên cần xét nghiệm để phân biệt.",
+    "care": "Hạn chế đưa lợn hoặc dụng cụ nghi nhiễm sang khu khác, làm sạch và khử trùng, liên hệ thú y khi nghi ổ dịch. Không phân biệt ASF và CSF chỉ bằng nhiệt độ hay màu da.",
+    "source": "WOAH — Classical swine fever",
+    "url": "https://www.woah.org/en/disease/classical-swine-fever/",
+    "checked_on": "2026-11-07"
+  },
+  {
+    "id": "fmd",
+    "title": "Lở mồm long móng (FMD)",
+    "aliases": [
+      "fmd",
+      "lo mom long mong",
+      "lo mong",
+      "mun nuoc",
+      "bong nuoc",
+      "long mong"
+    ],
+    "summary": "Lở mồm long móng là bệnh virus lây mạnh ở động vật móng guốc chẵn, gồm lợn. Có thể xuất hiện sốt, mụn nước hoặc vết loét ở miệng và vùng móng, chảy dãi, đi khập khiễng và bỏ ăn. Lợn con có thể bị ảnh hưởng nặng.",
+    "care": "Nếu thấy tổn thương miệng hoặc móng nghi ngờ, hạn chế di chuyển đàn và liên hệ thú y để xác minh. Quản lý người, dụng cụ, nguồn nhập đàn và vệ sinh giúp giảm nguy cơ mang mầm bệnh vào trại.",
+    "source": "WOAH — Foot and mouth disease",
+    "url": "https://www.woah.org/en/disease/foot-and-mouth-disease/",
+    "checked_on": "2026-11-07"
+  },
+  {
+    "id": "influenza",
+    "title": "Cúm lợn",
+    "aliases": [
+      "cum lon",
+      "cum heo",
+      "swine influenza",
+      "siv",
+      "ho dot ngot"
+    ],
+    "summary": "Cúm lợn do virus cúm A, thường khởi phát nhanh với sốt, ho, bỏ ăn, ít vận động và khó thở. Lây qua tiếp xúc gần hoặc đường hô hấp. Cúm có thể giống các bệnh hô hấp khác nên không nhận diện chắc chắn chỉ qua tiếng ho.",
+    "care": "Theo dõi diễn biến đàn, quản lý tiếp xúc giữa các nhóm và vệ sinh chuồng. Biện pháp phòng bệnh, bao gồm vaccine phù hợp đàn, cần dựa trên đánh giá dịch tễ. Kháng sinh không diệt virus cúm.",
+    "source": "University of Minnesota — Swine Influenza",
+    "url": "https://open.lib.umn.edu/swinedisease/chapter/swine-influenza/",
+    "checked_on": "2026-11-07"
+  },
+  {
+    "id": "mycoplasma",
+    "title": "Suyễn lợn — viêm phổi địa phương do Mycoplasma",
+    "aliases": [
+      "suyen",
+      "mycoplasma",
+      "hyopneumoniae",
+      "ho keo dai",
+      "ho kho",
+      "ho khan",
+      "ho khan keo dai"
+    ],
+    "summary": "Mycoplasma hyopneumoniae gây tổn thương đường hô hấp và tạo điều kiện cho nhiễm khuẩn kế phát. Lợn có thể ho khan kéo dài, giảm ăn và chậm lớn. Trường hợp bội nhiễm có thể sốt, khó thở.",
+    "care": "Giữ chuồng sạch, thông khí phù hợp và mật độ nuôi hợp lý; kiểm soát nguồn nhập đàn. Vaccine và biện pháp xử lý cần phù hợp tình trạng trại. Không đồng nhất mọi trường hợp ho với suyễn lợn.",
+    "source": "University of Minnesota — Enzootic pneumonia",
+    "url": "https://open.lib.umn.edu/swinedisease/chapter/enzootic-pneumonia/",
+    "checked_on": "2026-11-07"
+  },
+  {
+    "id": "mange",
+    "title": "Ghẻ ở lợn",
+    "aliases": [
+      "ghe",
+      "ngua",
+      "sarcoptes",
+      "sarcoptic",
+      "co minh",
+      "cai ghe"
+    ],
+    "summary": "Ghẻ Sarcoptes là bệnh do ký sinh trùng ở da, lây chủ yếu qua tiếp xúc giữa lợn. Dấu hiệu thường gặp là ngứa, cọ mình vào thành chuồng, lắc tai; da có thể đóng vảy hoặc dày lên. Ngứa còn có thể do các nguyên nhân da khác.",
+    "care": "Kiểm tra các con cùng ô, quản lý đàn mới nhập và vệ sinh khu nuôi. Việc xác định ký sinh trùng và xử lý đồng bộ đàn giúp kiểm soát lây lan; không tự suy loại thuốc hay liều từ cảm biến.",
+    "source": "University of Minnesota — Sarcoptic Mange",
+    "url": "https://open.lib.umn.edu/swinedisease/chapter/sarcoptic-mange/",
+    "checked_on": "2026-11-07"
+  },
+  {
+    "id": "erysipelas",
+    "title": "Đóng dấu lợn",
+    "aliases": [
+      "dong dau",
+      "erysipelas",
+      "rhusiopathiae",
+      "vet hinh thoi",
+      "not hinh thoi"
+    ],
+    "summary": "Đóng dấu lợn do vi khuẩn Erysipelothrix rhusiopathiae. Có thể gặp sốt, bỏ ăn, các mảng da đỏ/tím hình thoi; thể kéo dài có thể gây viêm khớp và đi khập khiễng. Mảng da không phải lúc nào cũng xuất hiện.",
+    "care": "Giữ chuồng sạch, loại bỏ chất hữu cơ trước khử trùng, quản lý vaccine theo kế hoạch đàn. Có dấu hiệu nghi ngờ cần được đánh giá sớm; không kết luận bệnh chỉ từ màu da.",
+    "source": "University of Minnesota — Erysipelas",
+    "url": "https://open.lib.umn.edu/swinedisease/chapter/erysipelas/",
+    "checked_on": "2026-11-07"
+  },
+  {
+    "id": "biosecurity",
+    "title": "Phòng bệnh và an toàn sinh học trong chuồng lợn",
+    "aliases": [
+      "phong benh",
+      "phong dich",
+      "ve sinh",
+      "khu trung",
+      "sat trung",
+      "an toan sinh hoc",
+      "cach ly",
+      "nhap dan"
+    ],
+    "summary": "Phòng bệnh bắt đầu từ quản lý nguồn lợn nhập, hạn chế người và dụng cụ mang mầm bệnh vào khu nuôi, làm sạch và khử trùng chuồng cùng phương tiện. Theo dõi đàn để phát hiện sớm con sốt, bỏ ăn, khó thở hoặc tiêu chảy; kiểm soát di chuyển khi có con nghi bệnh.",
+    "care": "Tách nhóm mới nhập, dùng dụng cụ riêng giữa các khu, dọn chất thải đúng cách và ghi chép biểu hiện bất thường. Kế hoạch vaccine và thời gian cách ly cần phù hợp đàn và hướng dẫn thú y địa phương; không áp một lịch cố định cho mọi trại.",
+    "source": "WOAH — Foot and mouth disease: Prevention and control",
+    "url": "https://www.woah.org/en/disease/foot-and-mouth-disease/",
+    "checked_on": "2026-11-07"
+  },
+  {
+    "id": "nutrition",
+    "title": "Thức ăn và nước uống cho lợn",
+    "aliases": [
+      "thuc an",
+      "cho an",
+      "khau phan",
+      "dinh duong",
+      "nuoc uong",
+      "uong nuoc",
+      "an gi",
+      "cam",
+      "nuoi lon"
+    ],
+    "summary": "Khẩu phần cần phù hợp giai đoạn: lợn con, lợn đang lớn, nái mang thai và nái nuôi con có nhu cầu khác nhau. Cần cân đối năng lượng, axit amin, vitamin và khoáng; theo dõi lượng ăn thực tế thay vì áp một lượng cám cho mọi con. Nước sạch và khả năng tiếp cận nước ảnh hưởng trực tiếp việc ăn và tăng trưởng. Nhu cầu nước có thể tăng khi trời nóng hoặc nái đang nuôi con.",
+    "care": "Kiểm tra máng ăn, vòi uống và lượng ăn/uống hằng ngày. Muốn tính lượng thức ăn cần biết tuổi, khối lượng, giai đoạn nuôi và loại cám; không tự đưa một công thức cố định khi thiếu các thông tin này.",
+    "source": "University of Minnesota Extension — Formulating farm-specific swine diets",
+    "url": "https://extension.umn.edu/agriculture/animals-and-livestock/swine/formulating-farm-specific-swine-diets",
+    "checked_on": "2026-11-07"
+  },
+  {
+    "id": "appetite",
+    "kind": "symptom",
+    "title": "Lợn bỏ ăn, ăn ít hoặc giảm ăn",
+    "aliases": [
+      "bo an",
+      "bieng an",
+      "chan an",
+      "luoi an",
+      "an it",
+      "kem an",
+      "an kem",
+      "khong an",
+      "giam an",
+      "giam luong an",
+      "an giam",
+      "giam an uong",
+      "it an"
+    ],
+    "summary": "Lợn bỏ ăn có thể do:\n• Thức ăn/nước: máng hết cám, cám không xuống do tắc hoặc thiết bị cấp hỏng; nước thiếu hoặc khó tiếp cận.\n• Môi trường: nóng hoặc nhiệt độ thay đổi nhiều làm giảm lượng ăn.\n• Stress: xua đuổi, vận chuyển hoặc trộn đàn.\n• Sức khỏe: bệnh cũng có thể làm giảm ăn. Nếu kèm sốt, ho, khó thở hoặc tiêu chảy thì cần kiểm tra thêm; chỉ bỏ ăn chưa xác định được bệnh nào.",
+    "care": "Kiểm tra máng ăn và vòi uống có hoạt động không, nước có sạch không, chuồng có quá nóng không; quan sát các con cùng ô. Lợn bao nhiêu tuổi/khối lượng, bỏ ăn bao lâu và một con hay cả đàn? Có kèm sốt, ho hoặc tiêu chảy không?",
+    "checks": "Trước mắt kiểm tra cám có xuống máng và vòi uống có nước, quan sát chuồng có quá nóng không. Theo dõi lượng ăn/uống và biểu hiện bất thường ở con bị ảnh hưởng cùng các con cùng ô. Nếu con vật suy yếu hoặc nhiều con cùng bị, liên hệ thú y để được đánh giá sớm.",
+    "source": "University of Minnesota Extension — Keeping track of water intake to monitor pig performance",
+    "url": "https://extension.umn.edu/agriculture/animals-and-livestock/swine/using-water-intake-to-monitor-pig-performance",
+    "checked_on": "2026-11-07"
+  },
+  {
+    "id": "respiratory_symptoms",
+    "kind": "symptom",
+    "title": "Lợn ho hoặc khó thở: các nhóm cần kiểm tra",
+    "aliases": [
+      "ho",
+      "kho tho",
+      "tho kho",
+      "tho gap",
+      "kho khe",
+      "tho kho khe"
+    ],
+    "summary": "Ho hoặc khó thở có thể gặp trong nhiều bệnh hô hấp ở lợn như cúm lợn, suyễn do Mycoplasma, APP hoặc PRRS. Ho khan kéo dài và chậm lớn có thể gặp trong suyễn; sốt, ho khởi phát nhanh có thể gặp ở cúm; APP có thể diễn biến nặng với khó thở. Các biểu hiện này có thể trùng nhau, nên không chọn một bệnh chỉ từ tiếng ho.",
+    "care": "Theo dõi tuổi lợn, thời điểm bắt đầu ho, số con mắc, mức ăn/uống và có sốt hay không. Kiểm tra thông khí chuồng. Khó thở rõ, nằm bệt hoặc chết đột ngột cần thú y đánh giá sớm.",
+    "checks": "Quan sát lợn khi nghỉ xem có khó thở rõ không, ghi nhận số con ho và thời gian bắt đầu. Kiểm tra thông khí và theo dõi ăn/uống. Nếu khó thở rõ hoặc có con chết đột ngột, liên hệ thú y sớm.",
+    "source": "University of Minnesota — Swine Influenza, differential diagnosis",
+    "url": "https://open.lib.umn.edu/swinedisease/chapter/swine-influenza/",
+    "checked_on": "2026-11-07"
+  },
+  {
+    "id": "digestive_symptoms",
+    "kind": "symptom",
+    "title": "Lợn tiêu chảy: định hướng theo tuổi và biểu hiện",
+    "aliases": [
+      "tieu chay",
+      "ia chay",
+      "phan long",
+      "di ngoai",
+      "non mua"
+    ],
+    "summary": "Tiêu chảy ở lợn có thể do nhiều tác nhân. Ở lợn con, cần xem xét các bệnh đường ruột như PED hoặc E. coli; bệnh có thể gây mất nước và yếu. Màu phân trắng hay vàng không đủ xác định tác nhân. Lợn ở các lứa tuổi khác nhau có nguyên nhân cần xem xét khác nhau.",
+    "care": "Lợn mấy ngày tuổi, tiêu chảy bao lâu, có nôn, yếu hoặc nhiều con cùng mắc không? Giữ khu lợn con sạch, khô, đủ ấm và theo dõi uống/bú. Lợn con yếu hoặc tiêu chảy nhiều cần được đánh giá sớm.",
+    "checks": "Quan sát mức bú/uống và tình trạng yếu, ghi tuổi và số con bị. Giữ ô sạch, khô và đủ ấm với lợn con, hạn chế mang phân sang ô khác. Nếu tiêu chảy nhiều, bỏ bú hoặc yếu rõ, cần thú y đánh giá sớm.",
+    "source": "University of Minnesota — Coronaviruses: TGE and PED",
+    "url": "https://open.lib.umn.edu/swinedisease/chapter/coronaviruses-tge-and-ped/",
+    "checked_on": "2026-11-07"
+  },
+  {
+    "id": "pdns",
+    "title": "Hội chứng viêm da và thận ở lợn (PDNS)",
+    "aliases": [
+      "pdns",
+      "hoi chung viem da va than",
+      "viem da than o lon",
+      "porcine dermatitis and nephropathy"
+    ],
+    "summary": "PDNS có thể gây nhiều mảng đỏ/tím không đều, hợp thành mảng lớn, thường ở đùi sau và vùng quanh hậu môn. Dấu hiệu da có thể giống đóng dấu và các bệnh toàn thân khác. Ảnh không xác nhận PDNS, tổn thương thận hay nhiễm PCV2; cần khám và xét nghiệm bệnh lý phù hợp.",
+    "care": "Liên hệ thú y sớm, ghi nhận tuổi, ăn/uống và số con bị. Hạn chế chuyển lợn nghi bệnh giữa các ô, dùng dụng cụ riêng; không chọn thuốc chỉ từ ảnh.",
+    "source": "Veterinary Pathology — Cutaneous and systemic necrotizing vasculitis in swine (1998)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/9539364/",
+    "checked_on": "2026-11-21"
+  },
+  {
+    "id": "pityriasis_rosea",
+    "title": "Viêm da dạng vảy phấn hồng ở lợn (pityriasis rosea / PJPPD)",
+    "aliases": [
+      "pityriasis rosea",
+      "pjppd",
+      "vay phan hong o lon",
+      "viem da dang vay phan hong",
+      "pustular psoriasiform dermatitis"
+    ],
+    "summary": "Pityriasis rosea/PJPPD ở lợn có thể tạo mảng dạng vòng, bờ đỏ nổi, giữa nhạt màu hoặc có vảy; các mảng có thể hợp lại. Cần phân biệt với nấm da và viêm da tiết dịch. Hình dạng mảng không tự xác định nguyên nhân; khám, kiểm tra mẫu da hoặc mô bệnh học giúp phân biệt.",
+    "care": "Giữ khu nuôi sạch, khô; ghi tuổi và diễn biến tổn thương. Nhờ thú y kiểm tra da nếu lan rộng hoặc lợn bỏ ăn, yếu; không tự dùng thuốc chỉ theo hình ảnh.",
+    "source": "Kimura & Doi — Clinical and histopathological findings in pustular psoriaform dermatitis (pityriasis rosea) in pigs (2004)",
+    "url": "https://pubmed.ncbi.nlm.nih.gov/15472483/",
+    "checked_on": "2026-11-21"
+  },
+  {
+    "id": "exudative_epidermitis",
+    "title": "Viêm da tiết dịch ở lợn (greasy pig disease)",
+    "aliases": [
+      "exudative epidermitis",
+      "greasy pig",
+      "viem da tiet dich",
+      "benh lon nhon",
+      "staphylococcus hyicus"
+    ],
+    "summary": "Viêm da tiết dịch thường liên quan Staphylococcus hyicus, hay gặp ở lợn con. Da có thể ướt, nhờn, tiết dịch và đóng vảy nâu; tổn thương có thể lan và hợp lại. Cần phân biệt với ghẻ, đậu lợn và các bệnh da khác; mẫu tổn thương giúp xác định tác nhân.",
+    "care": "Giữ chuồng sạch, thông khí phù hợp, hạn chế trầy xước. Liên hệ thú y sớm nếu tổn thương lan, bỏ bú hoặc yếu; lựa chọn thuốc cần dựa vào đánh giá và xét nghiệm phù hợp.",
+    "source": "University of Minnesota — Exudative epidermitis or Greasy Pig disease",
+    "url": "https://open.lib.umn.edu/swinedisease/chapter/exudative-epidermitis-or-greasy-pig-disease/",
+    "checked_on": "2026-11-21"
+  },
+  {
+    "id": "pasteurellosis",
+    "title": "Tụ huyết trùng ở lợn (pasteurellosis)",
+    "aliases": [
+      "tu huyet trung",
+      "pasteurella",
+      "pasteurellosis",
+      "pasteurella multocida"
+    ],
+    "summary": "Tụ huyết trùng do Pasteurella multocida có thể gây viêm phổi hoặc nhiễm trùng huyết ở lợn. Thể nhiễm trùng huyết có thể gây sốt, khó thở, yếu, phù vùng họng/hàm và da bụng đổi tím. Dấu hiệu da không đặc hiệu; cần khám và xét nghiệm, có thể nuôi cấy mẫu để xác định tác nhân.",
+    "care": "Hạn chế di chuyển lợn nghi bệnh, giữ chuồng sạch và thông thoáng. Liên hệ thú y sớm nếu sốt, khó thở hoặc nằm bệt; chọn thuốc dựa trên khám và xét nghiệm phù hợp.",
+    "source": "Joint Pathology Center — Wednesday Slide Conference 2018, Conference 18, Case II: septicemic pasteurellosis",
+    "url": "https://www.askjpc.org/wsco/wsc_showcase2.php?id=dnFGcG8wSzF4dW5TaEtPQXd3b2x2Zz09",
+    "checked_on": "2026-11-21"
+  },
+  {
+    "id": "model_limits",
+    "title": "Phân biệt cảnh báo môi trường và chẩn đoán bệnh",
+    "aliases": [
+      "mo hinh",
+      "model",
+      "cam bien",
+      "nhan rule",
+      "du lieu train",
+      "chan doan tu cam bien"
+    ],
+    "summary": "Một biểu hiện như tiêu chảy hoặc khó thở có thể liên quan nhiều tác nhân. Chẩn đoán cần kết hợp bối cảnh đàn, khám và xét nghiệm phù hợp. Dữ liệu cảm biến hỗ trợ theo dõi môi trường; model của project chỉ học các nhãn nguy cơ theo rule, chưa có nhãn bệnh được khám xác nhận.",
+    "care": "Nếu muốn đánh giá môi trường, cung cấp nhiệt độ °C, độ ẩm %RH, CO₂ ppm và thêm tuổi/ngày, khối lượng/kg, nền ướt hay khô, số giờ điều kiện bất lợi. Không tự suy ra thuốc hoặc liều điều trị từ điểm model.",
+    "source": "Cornell University — Porcine diagnostic plans",
+    "url": "https://www.vet.cornell.edu/animal-health-diagnostic-center/diagnostic-services/diagnostic-plans-and-panels/porcine-diagnostic-plans-and-panels",
+    "checked_on": "2026-11-07"
+  }
+]
