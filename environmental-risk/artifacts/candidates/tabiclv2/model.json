@@ -51,7 +51,7 @@
     "model_version": "tabiclv2-environmental-risk-v3",
     "rule_version": "environmental-risk-2.0.0",
     "seed": 42,
-    "training_seconds": 7.533214,
+    "training_seconds": 5.141354,
     "n_training_rows": 11839,
     "n_validation_rows": 2105,
     "head_training_rows": {

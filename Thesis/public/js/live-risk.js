@@ -28,7 +28,7 @@
   let nextScan = 0;
   let listSignature = '';
 
-  function inputFor(view, node, now) {
+  function inputFor(node, now) {
     const {conditions, timestamps} = node;
     if (!Object.values(conditions).every(Number.isFinite) || !timestamps.every(ts => Number.isFinite(ts) && ts > 0)) {
       return {issue: 'Đang chờ đủ nhiệt độ, độ ẩm và CO₂.'};
@@ -40,9 +40,8 @@
     for (const [field, {label, limits: [low, high]}] of Object.entries(metrics)) {
       if (conditions[field] < low || conditions[field] > high) return {issue: `Kiểm tra lại giá trị ${label}.`};
     }
-    // The local replay describes one known scenario. Real sensors do not carry
-    // the animal metadata needed by the environmental risk model.
-    if (view.deviceId !== 'simulation') return {issue: 'Thiếu thông tin đàn để đánh giá nguy cơ theo mô hình.'};
+    // The fixed herd profile applies when all three model inputs come from replay.
+    if (!node.replayed) return {issue: 'Thiếu thông tin đàn để đánh giá nguy cơ theo mô hình.'};
     const inputs = {...conditions, ...replayProfile};
     return {inputs, timestamp, signature: JSON.stringify([timestamps, inputs])};
   }
@@ -50,6 +49,10 @@
   function alertText(alert) {
     const level = alert.level === 2 ? 'Cảnh báo cao' : 'Cảnh báo';
     return `${labels[alert.key]} · ${level} · ${alert.risk_percent.toLocaleString('vi-VN')}% điểm cảnh báo`;
+  }
+
+  function coveredByThreshold(factors, node) {
+    return factors.length > 0 && factors.every(field => node.limitWarnings.some(warning => warning.key === sensorKeys[field]));
   }
 
   function visibleResult(nodeId, samples, now) {
@@ -60,14 +63,18 @@
     return result;
   }
 
+  function visibleLimitAlerts(node, now) {
+    return (node?.limitWarnings || []).filter(({key, timestamp}) =>
+      Object.hasOwn(limitLabels, key) && Number.isFinite(timestamp) && timestamp > 0 && now - timestamp <= maxSampleAge && timestamp <= now + 60000);
+  }
+
   function paint(view, samples, now) {
     const nodeId = view.selectedNodeId;
     const input = samples.get(nodeId);
     const result = visibleResult(nodeId, samples, now);
     const alerts = result?.alerts || [];
-    const selected = view.nodes.find(node => node.id === nodeId);
-    const limitAlerts = (selected?.limitWarnings || []).filter(({key, timestamp}) =>
-      key in limitLabels && Number.isFinite(timestamp) && timestamp > 0 && now - timestamp <= maxSampleAge && timestamp <= now + 60000);
+    const limitAlertsByNode = new Map(view.nodes.map(node => [node.id, visibleLimitAlerts(node, now)]));
+    const limitAlerts = limitAlertsByNode.get(nodeId) || [];
     const rows = [...alerts.map(alert => ({level: alert.level, text: alertText(alert)})),
       ...limitAlerts.map(({key}) => ({level: 1, text: `${limitLabels[key]} · Vượt ngưỡng cảm biến`}))];
     const level = Math.max(0, ...rows.map(item => item.level));
@@ -87,13 +94,14 @@
     for (const card of document.querySelectorAll('.node-overview-card')) {
       const id = card.dataset.nodeId;
       const nodeAlerts = visibleResult(id, samples, now)?.alerts || [];
-      const severity = Math.max(0, ...nodeAlerts.map(item => item.level));
+      const severity = Math.max(limitAlertsByNode.get(id)?.length ? 1 : 0, ...nodeAlerts.map(item => item.level));
       if (severity) card.dataset.modelRisk = severity;
       else delete card.dataset.modelRisk;
     }
     if (level) panel.dataset.modelRisk = level;
     else delete panel.dataset.modelRisk;
-    const otherAlerts = view.nodes.filter(({id}) => id !== nodeId && visibleResult(id, samples, now)?.alerts.length).length;
+    const otherAlerts = view.nodes.filter(({id}) => id !== nodeId &&
+      (limitAlertsByNode.get(id)?.length || visibleResult(id, samples, now)?.alerts.length)).length;
     let message = input?.issue || result?.issue || 'Đang chờ số đo để đánh giá.';
     if (rows.length) message = `${rows.length} cảnh báo đang hoạt động.`;
     else if (result?.prediction) {
@@ -146,8 +154,19 @@
       clearAssessment();
     }
     const now = Date.now();
-    const samples = new Map(view.nodes.map(node => [node.id, inputFor(view, node, now)]));
+    const samples = new Map(view.nodes.map(node => [node.id, inputFor(node, now)]));
     paint(view, samples, now);
+    for (const node of view.nodes) {
+      const result = visibleResult(node.id, samples, now);
+      const assessed = result?.prediction?.risks.filter(risk => risk.context_status === 'assessed');
+      if (!assessed?.length || assessed.some(({key, level, risk_percent}) =>
+        !Object.hasOwn(labels, key) || ![0, 1, 2].includes(level) ||
+        !Number.isFinite(risk_percent) || risk_percent < 0 || risk_percent > 100)) continue;
+      const alerts = result.alerts.map(({key, level, risk_percent, rule_reference}) => ({
+        key, level, risk_percent, coveredByThreshold: coveredByThreshold(rule_reference.metric_fields, node),
+      }));
+      dashboard.syncRiskEmails?.(node.id, alerts, result.timestamp, node.replayed);
+    }
     if (controller || now < nextScan) return;
     const pending = view.nodes.filter(({id}) => {
       const sample = samples.get(id);
@@ -173,6 +192,7 @@
             body: JSON.stringify(sample.inputs)});
           const prediction = await response.json();
           if (scan.signal.aborted) return;
+          if (!dashboard.getRiskView().nodes.find(({id}) => id === node.id)?.replayed) continue;
           if (!response.ok) {
             if (response.status === 400) {
               results.set(node.id, {signature: sample.signature, issue: 'Kiểm tra lại giá trị số đo.', alerts: []});
@@ -186,8 +206,7 @@
           results.set(node.id, {signature: sample.signature, timestamp: sample.timestamp, prediction, alerts});
           for (const alert of alerts) {
             // The threshold handler already logged a notification for this reading.
-            const factors = alert.rule_reference.metric_fields;
-            if (factors.length && factors.every(field => node.limitWarnings.some(warning => warning.key === sensorKeys[field]))) continue;
+            if (coveredByThreshold(alert.rule_reference.metric_fields, node)) continue;
             if (!previous.some(item => item.key === alert.key && item.level >= alert.level)) {
               dashboard.logRisk(`${view.deviceName} · ${node.name}`, alertText(alert), alert.level);
             }

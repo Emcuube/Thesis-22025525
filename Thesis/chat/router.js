@@ -1,32 +1,15 @@
 const express = require('express');
-const crypto = require('node:crypto');
 const {createChatService} = require('./service');
+const {createThingsBoardAuthorizer} = require('../thingsboard-auth');
 
 function createChatRouter({service, fetchImpl = fetch, env = process.env, authorize} = {}) {
   service ||= createChatService({fetchImpl, env});
   const router = express.Router();
-  const authenticated = new Map();
   const counters = new Map();
   const active = {chat: 0, risk: 0};
   const requireAuth = env.NODE_ENV === 'production' || env.CHAT_REQUIRE_AUTH === 'true';
 
-  async function checkAuth(req) {
-    if (authorize) return authorize(req);
-    const local = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress);
-    if (!requireAuth && local) return true;
-    const token = req.get('X-Authorization');
-    if (!token || !/^Bearer [A-Za-z0-9._-]+$/.test(token)) return false;
-    const hash = crypto.createHash('sha256').update(token).digest('hex');
-    if ((authenticated.get(hash) || 0) > Date.now()) return true;
-    try {
-      const response = await fetchImpl('https://thingsboard.cloud/api/auth/user',
-        {headers: {'X-Authorization': token}, signal: AbortSignal.timeout(5000)});
-      if (!response.ok) return false;
-      if (authenticated.size > 1000) authenticated.clear();
-      authenticated.set(hash, Date.now() + 60000);
-      return true;
-    } catch {return false;}
-  }
+  const checkAuth = authorize || createThingsBoardAuthorizer({fetchImpl, allowLocal: !requireAuth});
 
   router.use((_req, res, next) => {res.set('Cache-Control', 'no-store'); next();});
   router.use(express.json({limit: '6mb', inflate: false}));

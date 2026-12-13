@@ -10,8 +10,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <!-- ApexCharts CDN -->
-  <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
   <!-- Custom Styling -->
   <link rel="stylesheet" href="css/style.css">
   <link rel="stylesheet" href="css/chat.css">
@@ -101,6 +99,9 @@
         <ul>
           <li class="menu-item active" data-tab="dashboard">
             <a href="#"><i class="fa-solid fa-chart-line"></i> Dashboard</a>
+          </li>
+          <li class="menu-item" data-tab="alert-history">
+            <a href="#tab-alert-history"><i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i> Lịch sử cảnh báo</a>
           </li>
           <li class="menu-item" data-tab="settings">
             <a href="#"><i class="fa-solid fa-sliders"></i> Alarm Settings</a>
@@ -193,7 +194,7 @@
             <div class="metric-header">
               <div class="metric-title-group">
                 <span class="metric-label">Temperature</span>
-                <span class="metric-threshold-hint" id="threshold-hint-temp">Limit: 35°C</span>
+                <span class="metric-threshold-hint" id="threshold-hint-temp">Limit: 15–35°C</span>
                 <span class="model-risk-tag" hidden>Chỉ số nguy cơ</span>
               </div>
               <div class="metric-icon bg-red-gradient">
@@ -208,7 +209,6 @@
             </div>
             <div class="metric-footer">
               <span class="status-badge-inline" id="status-temp"><i class="fa-solid fa-clock"></i> Waiting for data</span>
-              <span class="extreme-values">Min/Max: <span id="min-temp">--</span>/<span id="max-temp">--</span></span>
             </div>
           </div>
 
@@ -218,7 +218,7 @@
             <div class="metric-header">
               <div class="metric-title-group">
                 <span class="metric-label">Humidity</span>
-                <span class="metric-threshold-hint" id="threshold-hint-humi">Limit: 30-80%</span>
+                <span class="metric-threshold-hint" id="threshold-hint-humi">Limit: 30–80%</span>
                 <span class="model-risk-tag" hidden>Chỉ số nguy cơ</span>
               </div>
               <div class="metric-icon bg-blue-gradient">
@@ -233,7 +233,6 @@
             </div>
             <div class="metric-footer">
               <span class="status-badge-inline" id="status-humi"><i class="fa-solid fa-clock"></i> Waiting for data</span>
-              <span class="extreme-values">Min/Max: <span id="min-humi">--</span>/<span id="max-humi">--</span></span>
             </div>
           </div>
 
@@ -258,7 +257,6 @@
             </div>
             <div class="metric-footer">
               <span class="status-badge-inline" id="status-co2"><i class="fa-solid fa-clock"></i> Waiting for data</span>
-              <span class="extreme-values">Min/Max: <span id="min-co2">--</span>/<span id="max-co2">--</span></span>
             </div>
           </div>
 
@@ -282,7 +280,6 @@
             </div>
             <div class="metric-footer">
               <span class="status-badge-inline" id="status-aqi"><i class="fa-solid fa-clock"></i> Waiting for data</span>
-              <span class="extreme-values">Min/Max: <span id="min-aqi">--</span>/<span id="max-aqi">--</span></span>
             </div>
           </div>
 
@@ -306,7 +303,6 @@
             </div>
             <div class="metric-footer">
               <span class="status-badge-inline" id="status-tvoc"><i class="fa-solid fa-clock"></i> Waiting for data</span>
-              <span class="extreme-values">Min/Max: <span id="min-tvoc">--</span>/<span id="max-tvoc">--</span></span>
             </div>
           </div>
         </div>
@@ -315,16 +311,29 @@
         <div class="dashboard-grid">
           <!-- CHART SECTION -->
           <div class="chart-panel">
-            <div class="panel-header">
-              <h3>Telemetry Trends</h3>
-              <div class="chart-tabs">
-                <button class="chart-tab-btn active" data-chart-group="allmetrics"><i class="fa-solid fa-layer-group"></i> All 5 Metrics (Combined)</button>
-                <button class="chart-tab-btn" data-chart-group="temphumi">Temp & Humidity</button>
-                <button class="chart-tab-btn" data-chart-group="airquality">Air Quality (CO₂, AQI, TVOC)</button>
+            <div class="panel-header chart-header">
+              <h3>So sánh các node theo thời gian</h3>
+              <div class="chart-controls">
+                <label>Chỉ số
+                  <select id="chart-metric">
+                    <option value="temperature">Nhiệt độ (°C)</option>
+                    <option value="humidity">Độ ẩm (%RH)</option>
+                    <option value="co2">CO₂ (ppm)</option>
+                    <option value="aqi">AQI</option>
+                    <option value="tvoc">TVOC (mg/m³)</option>
+                  </select>
+                </label>
               </div>
             </div>
+            <p class="chart-context" id="chart-context"></p>
+            <ul class="chart-legend" id="chart-legend" aria-label="Các node trên biểu đồ"></ul>
             <div class="chart-wrapper">
-              <div id="main-timeseries-chart"></div>
+              <canvas id="main-timeseries-chart" tabindex="0" role="img" aria-label="Biểu đồ chỉ số theo node" aria-describedby="chart-context chart-details"></canvas>
+              <p class="chart-empty" id="chart-empty" role="status">Đang kết nối…</p>
+              <div class="chart-tooltip" id="chart-details" role="tooltip" aria-live="polite" aria-atomic="true" hidden>
+                <time data-chart-time></time>
+                <strong data-chart-value></strong>
+              </div>
             </div>
           </div>
 
@@ -343,6 +352,19 @@
               </ul>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section id="tab-alert-history" class="tab-content" aria-labelledby="alert-history-heading">
+        <div class="alerts-panel alert-history-panel">
+          <div class="panel-header">
+            <h3 id="alert-history-heading">Lịch sử cảnh báo</h3>
+          </div>
+          <div class="alert-empty-state" id="alert-history-empty">
+            <i class="fa-regular fa-bell-slash" aria-hidden="true"></i>
+            <p>Chưa có cảnh báo.</p>
+          </div>
+          <ul class="alerts-list" id="alert-history-list"></ul>
         </div>
       </section>
 
@@ -447,6 +469,28 @@
                   </label>
                 </div>
               </div>
+
+              <div class="setting-item email-settings">
+                <div class="email-settings-heading">
+                  <label class="setting-title" for="settings-email-enabled">
+                    <i class="fa-regular fa-envelope text-purple" aria-hidden="true"></i>
+                    <span>Gửi email cảnh báo</span>
+                  </label>
+                  <label class="switch-toggle">
+                    <input type="checkbox" id="settings-email-enabled">
+                    <span class="slider-round"></span>
+                  </label>
+                </div>
+                <div class="setting-inputs email-settings-controls">
+                  <div class="form-group-inline">
+                    <label for="settings-email-to">Email nhận cảnh báo</label>
+                    <input type="email" id="settings-email-to" autocomplete="email" maxlength="254">
+                  </div>
+                  <button type="button" class="btn btn-secondary" id="settings-email-test">Gửi email thử</button>
+                  <a class="btn btn-secondary email-demo-link" href="?demo=alerts">Chạy demo 2 email</a>
+                </div>
+                <p class="email-settings-status" id="settings-email-status" role="status"></p>
+              </div>
             </div>
 
             <div class="settings-actions">
@@ -490,6 +534,7 @@
   </section>
 
   <!-- Custom Scripts -->
+  <script src="js/telemetry-chart.js"></script>
   <script src="js/app.js"></script>
   <script src="js/live-risk.js"></script>
   <script src="js/chat.js"></script>

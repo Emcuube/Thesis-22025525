@@ -4,7 +4,7 @@
   "model_version": "catboost-risk-v3",
   "rule_version": "environmental-risk-2.0.0",
   "seed": 42,
-  "training_seconds": 3.6603,
+  "training_seconds": 2.4602,
   "n_training_rows": 11839,
   "n_validation_rows": 2105,
   "label_source": "environmental_rule_with_assumed_context",

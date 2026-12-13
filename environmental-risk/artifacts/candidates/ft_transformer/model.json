@@ -13,7 +13,7 @@
   "best_epoch": 78,
   "epochs_run": 98,
   "validation_loss": 0.06926397234201431,
-  "training_seconds": 81.976,
+  "training_seconds": 88.103,
   "n_training_rows": 11839,
   "n_validation_rows": 2105,
   "label_source": "environmental_rule_with_assumed_context",

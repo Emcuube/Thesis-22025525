@@ -4,7 +4,7 @@
   "model_version": "logistic-regression-risk-v3",
   "rule_version": "environmental-risk-2.0.0",
   "seed": 42,
-  "training_seconds": 0.0966,
+  "training_seconds": 0.0838,
   "n_training_rows": 11839,
   "n_validation_rows": 2105,
   "label_source": "environmental_rule_with_assumed_context",

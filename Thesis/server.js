@@ -6,11 +6,34 @@ const fs = require('node:fs');
 const envFile = path.join(__dirname, '.env');
 if (fs.existsSync(envFile)) process.loadEnvFile(envFile);
 const {createChatRouter} = require('./chat/router');
-const {replayTelemetry} = require('./telemetry/replay');
+const {createEmailRouter} = require('./notifications/email');
+const {replayTelemetry, toDemoPacket} = require('./telemetry/replay');
+const {THINGSBOARD_HOST, isLocalDashboardRequest, createThingsBoardAuthorizer} = require('./thingsboard-auth');
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const THINGSBOARD_HOST = 'https://thingsboard.cloud';
+
+// Keep the local sensor archive on the dashboard origin.
+app.get('/api/telemetry/archive/:barn', async (req, res) => {
+  const {barn} = req.params;
+  res.set('Cache-Control', 'no-store');
+  if (!isLocalDashboardRequest(req)) return res.sendStatus(403);
+  if (barn !== 'P1' && barn !== 'P2') return res.sendStatus(404);
+
+  try {
+    const file = path.join(__dirname, 'data', 'telemetry-archive.json');
+    const archive = JSON.parse(await fs.promises.readFile(file, 'utf8'));
+    res.json({bucketMs: archive.bucketMs, history: archive.history[barn]});
+  } catch (error) {
+    const status = error.code === 'ENOENT' ? 404 : 503;
+    res.status(status).json({message: 'Chưa đọc được bản lưu cảm biến.'});
+  }
+});
+
+app.use('/api/notifications/email', (req, res, next) => {
+  if (!isLocalDashboardRequest(req)) return res.status(403).json({message: 'Gửi email từ dashboard localhost.'});
+  next();
+}, createEmailRouter({authorize: createThingsBoardAuthorizer()}));
 
 // Middlewares
 app.use(cors());
@@ -19,7 +42,7 @@ app.use('/api/chat', createChatRouter());
 app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
-// Each simulation starts at the first row and closes its reader on disconnect.
+// Send three chart points at startup, then continue the replay every 5 seconds.
 app.get('/api/telemetry/simulated', async (_req, res) => {
   const controller = new AbortController();
   res.once('close', () => controller.abort());
@@ -28,8 +51,8 @@ app.get('/api/telemetry/simulated', async (_req, res) => {
 
   try {
     const file = path.join(__dirname, 'data', 'telemetry-simulated.json');
-    for await (const sample of replayTelemetry(file, {signal: controller.signal})) {
-      if (!res.write(`data: ${JSON.stringify(sample)}\n\n`)) {
+    for await (const sample of replayTelemetry(file, {initialSamples: 3, signal: controller.signal})) {
+      if (!res.write(`data: ${JSON.stringify(toDemoPacket(sample))}\n\n`)) {
         res.destroy();
         break;
       }

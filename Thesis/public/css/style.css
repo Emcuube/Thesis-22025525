@@ -85,23 +85,6 @@
   background: #e2e8f0;
 }
 
-[data-theme="light"] .chart-tabs {
-  background: #f1f5f9;
-  border-color: #cbd5e1;
-}
-
-[data-theme="light"] .chart-tab-btn {
-  color: #64748b;
-}
-
-[data-theme="light"] .chart-tab-btn:hover {
-  color: #0f172a;
-}
-
-[data-theme="light"] .chart-tab-btn.active {
-  color: #ffffff;
-}
-
 [data-theme="light"] .alerts-list li {
   background: #f8fafc;
   border-color: #e2e8f0;
@@ -130,24 +113,7 @@
   border-color: #e2e8f0;
 }
 
-[data-theme="light"] .apexcharts-tooltip {
-  background: #ffffff !important;
-  border-color: #cbd5e1 !important;
-  color: #0f172a !important;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1) !important;
-}
 
-[data-theme="light"] .apexcharts-tooltip-title {
-  background: #f1f5f9 !important;
-  border-bottom-color: #e2e8f0 !important;
-  color: #0f172a !important;
-}
-
-[data-theme="light"] .apexcharts-tooltip-text-y-value,
-[data-theme="light"] .apexcharts-tooltip-text-y-label,
-[data-theme="light"] .apexcharts-tooltip-text {
-  color: #0f172a !important;
-}
 
 .theme-toggle-btn {
   display: flex;
@@ -907,9 +873,6 @@ body {
 
 /* Card Footer */
 .metric-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
   border-top: 1px solid rgba(255, 255, 255, 0.03);
   padding-top: 0.8rem;
 }
@@ -920,12 +883,8 @@ body {
   display: flex;
   align-items: center;
   gap: 0.3rem;
+  white-space: nowrap;
   color: #10b981; /* Default Safe Green */
-}
-
-.extreme-values {
-  font-size: 0.75rem;
-  color: var(--text-muted);
 }
 
 /* WARNING / BREACH STATE ON METRIC CARDS */
@@ -990,62 +949,140 @@ body {
   color: var(--text-main);
 }
 
-/* Chart Switch Tabs */
-.chart-tabs {
+.chart-panel {
+  min-width: 0;
+}
+
+.chart-header {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 0.8rem;
+  margin-bottom: 0.8rem;
+}
+
+.chart-controls {
   display: flex;
-  background: rgba(0, 0, 0, 0.2);
-  padding: 0.25rem;
-  border-radius: 8px;
-  border: 1px solid var(--border-color);
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
 }
 
-.chart-tab-btn {
-  background: none;
-  border: none;
+.chart-controls label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
   color: var(--text-muted);
-  font-family: var(--font-primary);
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 0.4rem 0.8rem;
+  font-size: 0.82rem;
+}
+
+.chart-controls select {
+  max-width: 100%;
+  border: 1px solid var(--border-color);
   border-radius: 6px;
-  cursor: pointer;
-  transition: var(--transition-smooth);
-}
-
-.chart-tab-btn:hover {
+  padding: 0.35rem 0.55rem;
+  background: var(--bg-card);
   color: var(--text-main);
+  font: inherit;
 }
 
-.chart-tab-btn.active {
-  background: var(--purple-gradient);
-  color: white;
-  box-shadow: 0 2px 8px rgba(168, 85, 247, 0.3);
+.chart-context {
+  color: var(--text-muted);
+  font-size: 0.8rem;
+  min-height: 1.25rem;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.8rem;
+  padding: 0;
+  margin: 0.6rem 0 0.2rem;
+  list-style: none;
+  font-size: 0.77rem;
+}
+
+.chart-legend li {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.chart-legend li::before {
+  content: '';
+  width: 0.9rem;
+  border-top: 2px solid var(--series-color);
+}
+
+.chart-legend li[data-status="empty"] {
+  color: var(--text-muted);
+}
+
+.chart-legend li[data-status="empty"]::before {
+  border-color: var(--border-color);
 }
 
 .chart-wrapper {
-  flex-grow: 1;
-  min-height: 350px;
+  position: relative;
 }
 
-/* ApexCharts customization */
-.apexcharts-tooltip {
-  background: rgba(14, 14, 23, 0.95) !important;
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  border-radius: 10px !important;
-  color: #fff !important;
-  box-shadow: 0 10px 20px rgba(0,0,0,0.5) !important;
-  font-family: var(--font-primary) !important;
+.chart-tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: max-content;
+  max-width: calc(100% - 0.5rem);
+  padding: 0.45rem 0.65rem;
+  border: 1px solid var(--border-color);
+  border-radius: 0.5rem;
+  background: var(--bg-sidebar);
+  box-shadow: var(--shadow-main);
+  color: var(--text-main);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+  pointer-events: none;
 }
 
-.apexcharts-tooltip-title {
-  background: rgba(255, 255, 255, 0.03) !important;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
-  font-weight: bold !important;
+.chart-tooltip[hidden] {
+  display: none;
+}
+
+.chart-tooltip time {
+  display: block;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+#main-timeseries-chart {
+  display: block;
+  width: 100%;
+  height: 300px;
+}
+
+.chart-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.chart-empty[hidden] {
+  display: none;
 }
 
 /* Alerts Panel */
 .alerts-panel {
   max-height: 480px;
+}
+
+.alert-history-panel {
+  max-height: none;
+  overflow-wrap: anywhere;
+}
+
+.alert-history-panel [hidden] {
+  display: none;
 }
 
 .alerts-log-container {
@@ -1278,6 +1315,50 @@ body {
   transform: translateX(24px);
 }
 
+.email-settings {
+  grid-column: 1 / -1;
+}
+
+.email-settings-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.email-settings-heading .switch-toggle {
+  flex: none;
+}
+
+.email-settings-controls {
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0.75rem;
+}
+
+.email-settings-controls .form-group-inline {
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.email-settings-controls input {
+  background: var(--bg-sidebar);
+  color: var(--text-main);
+}
+
+.email-demo-link {
+  text-decoration: none;
+}
+
+.email-settings-status {
+  color: var(--text-muted);
+  font-size: 0.875rem;
+}
+
+.email-settings-status:empty {
+  display: none;
+}
+
 .settings-actions {
   display: flex;
   gap: 1rem;
@@ -1349,11 +1430,39 @@ body {
 
 @media (max-width: 1200px) {
   #dashboard-container {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
   }
   
   .sidebar {
-    display: none; /* In a real production app we'd build a hamburger menu, but here we keep layouts clean */
+    height: auto;
+    padding: 0.5rem 1rem;
+    border-right: 0;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .sidebar > :not(.sidebar-menu),
+  .menu-item.active::after {
+    display: none;
+  }
+
+  .sidebar-menu ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+  }
+
+  .sidebar-menu .menu-item {
+    margin-bottom: 0;
+  }
+
+  .sidebar-menu .menu-item a {
+    gap: 0.4rem;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .main-content {
+    height: auto;
   }
   
   .dashboard-grid {
